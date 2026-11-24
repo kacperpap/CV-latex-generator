@@ -1,0 +1,86 @@
+% Adapted from Jan Küster's Modern CV (MIT; see template/source.tex).
+\documentclass[10pt,a4paper]{article}
+\usepackage[left=15mm,right=15mm,top=5mm,bottom=9mm]{geometry}
+\usepackage{fontspec,graphicx,tikz}
+\setsansfont{Raleway-Regular.otf}[Path=fonts/,BoldFont=Raleway-Bold.otf]
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage[hidelinks,pdfauthor={Kacper Papuga},pdftitle={Kacper Papuga - Support Engineer}]{hyperref}
+\definecolor{sectcol}{RGB}{255,150,0}
+\definecolor{bgcol}{RGB}{110,110,110}
+\definecolor{softcol}{RGB}{225,225,225}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\fboxsep}{0pt}
+\newlength{\datewidth}
+\setlength{\datewidth}{99pt}
+\newcommand{\larrow}[1]{\tikz[baseline=-.4pt,x=5.8mm,y=5.8mm]
+  \fill[#1] (0,0)--(.2,0)--(.3,.2)--(.2,.4)--(0,.4)--(.1,.2)--cycle;}
+\newcommand{\pageband}[2]{\par\noindent\makebox[\linewidth][c]{%
+  \colorbox{bgcol}{\parbox[c][#1][c]{\paperwidth}{\centering\color{white}#2}}}\par}
+\newcommand{\cvsection}[1]{\par\addvspace{9pt}\noindent
+  \colorbox{sectcol}{\parbox[c][18pt][c]{\linewidth}{\hspace{4pt}%
+  \larrow{bgcol}\kern-1.5pt\larrow{bgcol}\kern-1.5pt\larrow{bgcol}%
+  \hspace{4pt}\textcolor{white}{\textbf{#1}}}}\par\nobreak}
+\newcommand{\metasection}[2]{\par\addvspace{5pt}\hangindent=67pt
+  \makebox[67pt][l]{\larrow{bgcol}\hspace{4pt}\textcolor{sectcol}{#1:}}#2\par}
+\newcommand{\cvevent}[3]{\par\addvspace{8pt}%
+  \makebox[\datewidth][l]{\small\textcolor{bgcol}{#1}}\textbf{#2}\hfill\textcolor{sectcol}{#3}\par
+  \vspace{3pt}{\color{softcol}\hrule height .7pt}\vspace{3pt}}
+\newcommand{\detail}[1]{\par\addvspace{2pt}\begingroup
+  \hangindent=11pt \raggedright
+  \leftskip=\datewidth \makebox[11pt][l]{\larrow{sectcol}}#1\par\endgroup}
+\newcommand{\social}[3]{\href{#1}{\tikz[baseline=(badge.base)]{
+  \node[fill=bgcol,text=white,rounded corners=1.5pt,inner sep=2pt,
+  font=\scriptsize\bfseries] (badge) {#2};}\hspace{3pt}#3}}
+\begin{document}
+\begin{center}\small
+  Kacper Papuga · Support Engineer · Kraków, Poland ·
+  \href{mailto:kacperpap@gmail.com}{kacperpap@gmail.com} · +48 723 225 156
+\end{center}
+\vspace{-5pt}
+\pageband{33pt}{\fontsize{27}{31}\selectfont Kacper Papuga
+  \textcolor{sectcol}{\rule[-2pt]{2.8pt}{23pt}} Resume}
+\vspace{11pt}
+\begin{minipage}[c][106pt][c]{\dimexpr\linewidth-119pt\relax}
+  \raggedright
+  \metasection{Profile}{Two years in technical support. At Jacobs, I support Palantir Foundry users and help build a contract search tool on Azure.}
+  \metasection{Languages}{Polish · English: very good}
+  \metasection{Links}{\social{https://linkedin.com/in/kacper-papuga-lorro/}{in}{LinkedIn}
+    \qquad\social{https://github.com/kacperpap}{\texttt{</>}}{GitHub: kacperpap}}
+\end{minipage}\hfill
+\begin{minipage}[c]{105pt}\includegraphics[width=\linewidth]{portrait.png}\end{minipage}\par
+\cvsection{Why cloud support?}
+\vspace{4pt}
+I first got hands-on with AWS and Kubernetes at university. I liked seeing how the pieces fit together, from deploying my \href{https://github.com/kacperpap/air-pollution-tracker}{\underline{thesis project}} to testing \href{https://github.com/kacperpap/k8s-hpa-scaling}{\underline{Kubernetes autoscaling}}. My AWS and Kubernetes experience is academic; my day-to-day work has taught me how to trace faults and help users. At Tameshi, I'd like to bring those skills to customer support and learn from the engineers running AWS in production.\par
+\cvsection{Experience}
+\cvevent{Sep 2025 -- now}{Junior Palantir Platform Administrator}{Jacobs, Kraków}
+\detail{Support Foundry users and troubleshoot in platform issues. Manage workspaces, groups, permissions, network access and egress policies. Set up data connections.}
+\detail{Work with a team on Azure contract search using keyword and vector search with semantic reranking. Helped deploy the tool to the company's private network using Terraform and Azure Pipelines.}
+\detail{Helped build an internal chatbot that uses retrieval-augmented generation (RAG) with SharePoint documents. Worked on similar tools to help project teams draft answers to technical queries.}
+\detail{Built dashboards with the team using data from Oracle Primavera P6, Unifier and Primavera Cloud, with AI-generated insights for project analysis.}
+\cvevent{Oct 2024 -- Sep 2025}{Junior Support Engineer (part-time)}{CA Consulting S.A., Kraków}
+\detail{Handled second-line tickets for a banking application running on RHEL and Oracle. Used Grafana and application logs to investigate incidents and trace their causes.}
+\detail{Used basic Oracle SQL queries to verify data and produce statistics. Upgraded test environments and automated log collection and monitoring with Bash and Python.}
+\cvevent{Jul -- Sep 2024}{DevOps Intern}{Comarch S.A., Kraków}
+\detail{Worked with other interns to build an Elasticsearch search application in Python, then migrate it to Java and run it on Apache Tomcat.}
+\cvsection{Education and certification}
+\cvevent{Jun 2026}{Certified Palantir Foundry Data Engineer Professional}{Palantir Technologies}
+\detail{Valid until June 2028 · Credential ID: voaaumcmtn4a}
+\cvevent{Oct 2021 -- Mar 2025}{BSc in Computer Science in Materials Engineering}{AGH, Kraków}
+\detail{Engineering thesis: \href{https://github.com/kacperpap/air-pollution-tracker}{\underline{Air Pollution Tracker}}, a cloud-native application that simulates how air pollution spreads. Deployed on AWS. Awarded the Rector's Scholarship.}
+\vfill
+\noindent\colorbox{softcol!55}{\begin{minipage}{\linewidth}
+  \vspace{4pt}\hspace{6pt}\textbf{Technical skills}\par\vspace{2pt}
+  {\small\begin{tabular}{@{\hspace{6pt}}ll}
+  Intermediate to advanced & Palantir Foundry \\
+  Intermediate & Linux, Docker, GitHub Actions, Azure Pipelines, Python, Bash \\
+  Basic to intermediate & Networking \\
+  Basic & AWS, Azure, Kubernetes, Jenkins
+  \end{tabular}}\par\vspace{4pt}
+\end{minipage}}\par
+\vspace{7pt}
+{\footnotesize I consent to Tameshi processing the personal data I voluntarily provide in this CV for the purpose of recruiting for the Cloud Support Engineer position, in accordance with Article 6(1)(a) of Regulation (EU) 2016/679 (GDPR). I understand that I may withdraw my consent at any time.\par}
+\AddToHookNext{shipout/foreground}{\put(0,-\paperheight){\colorbox{bgcol}{%
+  \parbox[b][18pt][c]{\paperwidth}{\centering\small\color{white}%
+    Kacper Papuga · \href{mailto:kacperpap@gmail.com}{kacperpap@gmail.com}}}}}
+\end{document}
